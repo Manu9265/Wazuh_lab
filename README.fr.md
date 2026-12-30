@@ -406,8 +406,12 @@ Sur la machine de l’attaquant, une verification est nécessaire pour savoir si
 
 #### 2.1.1 Configuration de la machine attaquante
 
+<img src="assets\Pictures\10000001000002A9000000A28C860E98.png" />
+
 Si RDP est absent de la liste, on le configure avec freeRDP.
 On créé une liste de 10 mots de passe incorrects dans le fichier poc-passwords.txt que l’on place dans le home de l’utilisateur.
+
+<img src="assets\Pictures\10000001000002FD000001402F5C5C54.png" />
 
 #### 2.1.2 Configuration du serveur Ubuntu
 
@@ -424,10 +428,13 @@ sudo systemctl reload ssh
 
 Si comme dans mon cas, vous rencontrez une erreur de premissions sur le repertoire /run/sshd ,
 les commandes suivantes peuvent vous aider :
-
+```bash
 sudo install -d -m 0755 -o root -g root /run/sshd 
 sudo sshd -t 
 sudo sshd -T | grep -i passwordauthentication
+```
+
+<img src="assets\Pictures\100000010000028A000000266CB39499.png" />
 
 Ce paramètre était déjà activé puisque je m’étais connecté en ssh à mon serveur ubuntu lorsque j’y avait chargé l’agent wazuh.
 
@@ -439,33 +446,32 @@ Sur Windows, la configuration est la suivante:
 notepad "$env:ProgramData\ssh\sshd_config"  
 ```
 qui ouvre le fichier de configuration sshd avec le notepad, puis
-Mettre la ligne coresspondante à la valeur yes: 
-
-
+Mettre la ligne coresspondante à la valeur yes: <br>
 PasswordAuthentication yes
 
-
+<img src="assets\Pictures\10000001000001F4000000570A1D3FBA.png" />
 
 Sur le serveur windows maintenant : 
 
+<img src="assets\Pictures\100000010000039D00000073B47080D4.png" />
 
-
-
-
-
-
-
-Avec les droits administrateur, on lance les commandelet suivantes : 
+Avec les droits administrateur, on lance les commandelet suivantes : <br>
+```PS
 Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0
 Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+```
 La première commande place le fichier registre  fDenyTSConnections à la valeur 0, ce qui correspond à l’activation de RDP « Remote Desktop Protocol »
 La seconde commande active dans le pare-feu windows, les règles du groupes «Remote Desktop »
 
+<img src="assets\Pictures\10000000000002230000005270531AEC.png" />
 
 La valeur de la sous-catégorie est « Succes and Failure », ce qui nous permet d’auditer les tentatives de connexion réussies et celles qui ont échouées. L’agent wazuh lit le canal des évènements de Sécurité par défaut.
 Si celle-ci est à « Success » seulement, alors on met la bonne valeur grâce à cette commande :
+```PS
 auditpol /set /subcategory:"Logon" /failure:enable
+```
 Auditpol est un outil en lignes de commandes integré à Windows qui permet de consulter et gérer la stratégie d’audit de sécurité. Cette stratégie détermine quels évènements Windows enregistre dans le journal de Sécurité.
+
 
 #### 2.1.4 Configuration de la machine wazuh-lab
 
