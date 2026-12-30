@@ -9,6 +9,7 @@
 ### [1. Installation du lab]()
 #### 1.1 Installation de Proxmox sous VMWare
 #### 1.2 Installation des VMs du lab
+##### [1.2.1 Installation de la VM « Wazuh-lab »](##121-Installation-de-la-VM-«-Wazuh-lab-»)
 ### 2. simulation d’une attaque par force brute SSH
 ### 3. Honeynet
 ### 5. Annexe
@@ -29,25 +30,20 @@ d’autant plus vrai aujourd’hui à l’ère de la cybersécurité par AI.
 Une équipe chargée de la sécurité d’une infrastructure devrait utiliser
 des outils adaptés pour la surveiller et automatiser les actions à
 effectuer en cas d’accès non autorisé sur tout ou partie du SI.
-
-C’est précisément les besoins auxquels répondent les SIEM et les XDR.
+Ce sont précisément les besoins auxquels répondent les SIEM et les XDR.
 
 SIEM : Security Information and Event Management
-
 =\> C’est un outil qui affiche les derniers évènements réalisés sur un
 système, ainsi que son état de sécurité.
-
 A travers son dashboard, Wazuh nous permet de voir les évènements de
 sécurité, les dernières menaces, leur gravité.
 
 XDR : eXtended Detection and Response
-
 =\> On applique des actions à effectuer pour remédier à une
 vulnérabilité trouvée, ou fermer certains ports lors d’une attaque.
 
 Ce document explique le fonctionnement Wazuh qui est à la fois un SIEM
 et un XDR, à travers plusieures simulations en environnement de test.
-
 Je m’appuie sur cette documentation pour la mise en place de ce lab :
 <https://documentation.wazuh.com/current/proof-of-concept-guide/detect-brute-force-attack.html>
 
@@ -63,7 +59,7 @@ s’en prévenir et d’y répondre.
 
 Dans un premier temps, ce document montre une grande partie de
 l’installation des machines virtuelles, *mais ne couvre toutefois pas
-l’installation des serveurs ubuntu et windows.*
+l’installation des serveurs ubuntu et windows.
 
 Une fois que la partie construction du lab est réalisée, de nombreux
 scénarios d’attaques seront explorés à commencer par une attaque par
@@ -78,18 +74,14 @@ pour plusieures raisons :
 
 \- Tout d’abord matérielles : Utiliser mon PC est plus pratique que
 d’utiliser des machines physiques distinctes.
-
 \- Ensuite cela permet de n’utiliser qu’une seule carte réseau en NAT
 avec un seul switch virtuel («Vmnet8» propre à VMWare), au lieu de deux
 cartes réseau en NAT et « réseau interne »
-
 Avec VirtualBox, le NAT étant invisible pour le PC dans ce deuxième
 logiciel.
-
 \- Enfin pour des raisons de performances : Sous Windows avec
 VirtualBox, plusieurs plantages de ma vm proxmox ont eu lieu à cause de
 l’inefficacité de ce logiciel pour la virtualisation imbriquée.
-
 Avec VMWare en revanche, des bugs existent sûrement mais sont moins
 fréquents.
 
@@ -106,7 +98,6 @@ proxmox, lui-même dans Vmware :
 style="width:7.673cm;height:2.328cm" />
 
 
-
 ### 1.1.1Configuration réseau de Proxmox
 
 **Contenu de /etc/network/interfaces** :
@@ -115,26 +106,28 @@ style="width:7.673cm;height:2.328cm" />
 auto lo
 iface lo inet loopback
 iface ens33 inet manual
+
 auto vmbr0
 iface vmbr0 inet static
-address 192.168.119.10/24
-gateway 192.168.119.2
-bridge-ports ens33
-bridge-stp off
-bridge-fd 0
+    address 192.168.119.10/24
+    gateway 192.168.119.2
+    bridge-ports ens33
+    bridge-stp off
+    bridge-fd 0
+
 auto vmbr1
 iface vmbr1 inet static
-address 10.10.10.1/24
-bridge-ports none
-bridge-stp off
-bridge-fd 0
-post-up echo 1 \> /proc/sys/net/ipv4/ip_forward
-post-up iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
-post-up iptables -A FORWARD -i vmbr1 -o vmbr0 -j ACCEPT
-post-up iptables -A FORWARD -i vmbr0 -o vmbr1 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
-post-down iptables -t nat -D POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
-post-down iptables -D FORWARD -i vmbr1 -o vmbr0 -j ACCEPT
-post-down iptables -D FORWARD -i vmbr0 -o vmbr1 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+    address 10.10.10.1/24
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+    post-up echo 1 \> /proc/sys/net/ipv4/ip_forward
+    post-up iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
+    post-up iptables -A FORWARD -i vmbr1 -o vmbr0 -j ACCEPT
+    post-up iptables -A FORWARD -i vmbr0 -o vmbr1 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+    post-down iptables -t nat -D POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
+    post-down iptables -D FORWARD -i vmbr1 -o vmbr0 -j ACCEPT
+    post-down iptables -D FORWARD -i vmbr0 -o vmbr1 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
 ```
 
 <img src="assets/Pictures/10000001000002B60000038CD8C731E4.png"
@@ -164,7 +157,7 @@ et l’extinction d’une interface.
 post-up iptables -A -t nat -s 192.168.119.0/24 -o vmbr0
 ```
 
-***1.2 Installation des Vms du lab***
+### 1.2 Installation des Vms du lab
 
 Sous Proxmox, 4 machines virtuelles sont à créer. Toutes sont dans le
 réseau **vmbr1**
