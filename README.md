@@ -34,7 +34,7 @@ C’est précisément les besoins auxquels répondent les SIEM et les XDR.
 
 SIEM : Security Information and Event Management
 
-=\> C’est un outil qui affiche les derniers évènements réalisés d’un
+=\> C’est un outil qui affiche les derniers évènements réalisés sur un
 système, ainsi que son état de sécurité.
 
 A travers son dashboard, Wazuh nous permet de voir les évènements de
@@ -46,9 +46,7 @@ XDR : eXtended Detection and Response
 vulnérabilité trouvée, ou fermer certains ports lors d’une attaque.
 
 Ce document explique le fonctionnement Wazuh qui est à la fois un SIEM
-et un XDR,
-
-à travers plusieures simulations en environnement de test.
+et un XDR, à travers plusieures simulations en environnement de test.
 
 Je m’appuie sur cette documentation pour la mise en place de ce lab :
 <https://documentation.wazuh.com/current/proof-of-concept-guide/detect-brute-force-attack.html>
@@ -63,8 +61,6 @@ s’en prévenir et d’y répondre.
 
 ## 0.2 Description du lab
 
-**
-
 Dans un premier temps, ce document montre une grande partie de
 l’installation des machines virtuelles, *mais ne couvre toutefois pas
 l’installation des serveurs ubuntu et windows.*
@@ -75,9 +71,7 @@ force brute SSH.
 
 ## 1. Installation du lab
 
-**
-
-******1.1*** Installation ***de Proxmox** **sous VMWare******
+### 1.1 Installation de Proxmox sous VMWare
 
 J’ai choisi d’utiliser VMWare comme première couche de virtualisation,
 pour plusieures raisons :
@@ -111,71 +105,43 @@ proxmox, lui-même dans Vmware :
 <img src="assets/Pictures/1000000100000122000000584B6632D7.png"
 style="width:7.673cm;height:2.328cm" />
 
-**
 
-**
 
-******1.1.****1** *****Configuration réseau de Proxmox***
+### 1.1.1Configuration réseau de Proxmox
 
 **Contenu de /etc/network/interfaces** :
 
+```bash
 auto lo
-
 iface lo inet loopback
-
 iface ens33 inet manual
-
 auto vmbr0
-
 iface vmbr0 inet static
-
 address 192.168.119.10/24
-
 gateway 192.168.119.2
-
 bridge-ports ens33
-
 bridge-stp off
-
 bridge-fd 0
-
 auto vmbr1
-
 iface vmbr1 inet static
-
 address 10.10.10.1/24
-
 bridge-ports none
-
 bridge-stp off
-
 bridge-fd 0
-
 post-up echo 1 \> /proc/sys/net/ipv4/ip_forward
-
-post-up iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j
-MASQUERADE
-
+post-up iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
 post-up iptables -A FORWARD -i vmbr1 -o vmbr0 -j ACCEPT
-
-post-up iptables -A FORWARD -i vmbr0 -o vmbr1 -m conntrack --ctstate
-RELATED,ESTABLISHED -j ACCEPT
-
-post-down iptables -t nat -D POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j
-MASQUERADE
-
+post-up iptables -A FORWARD -i vmbr0 -o vmbr1 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+post-down iptables -t nat -D POSTROUTING -s 10.10.10.0/24 -o vmbr0 -j MASQUERADE
 post-down iptables -D FORWARD -i vmbr1 -o vmbr0 -j ACCEPT
-
-post-down iptables -D FORWARD -i vmbr0 -o vmbr1 -m conntrack --ctstate
-RELATED,ESTABLISHED -j ACCEPT
+post-down iptables -D FORWARD -i vmbr0 -o vmbr1 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+```
 
 <img src="assets/Pictures/10000001000002B60000038CD8C731E4.png"
 style="width:10.742cm;height:14.84cm" />
 
 1\. Modifier /etc/network/interfaces →paramètres réseau
-
 2\. Modifier /etc/hosts →pour la résolution correcte des noms de domaine
-
 3\. Lancer ifreload -a →pour appliquer la config réseau
 
 <img src="assets/Pictures/10000001000003F9000001B6035112D4.png"
@@ -194,7 +160,9 @@ d’internet.
 post-up et post-down sont les directives lancées après le démarrage
 et l’extinction d’une interface.
 
+```bash
 post-up iptables -A -t nat -s 192.168.119.0/24 -o vmbr0
+```
 
 ***1.2 Installation des Vms du lab***
 
@@ -212,12 +180,10 @@ réseau **vmbr1**
 J’ai mentionné une « vm-attaquant » parmis les Vms, bien que celle-ci
 puisse fonctionner depuis l’exterieur de **vmbr1**.
 
-**
+### 1.2.1 Installation de la VM « Wazuh-lab »
 
-******1.2.1*** Installation de la VM « Wazuh-***lab »******
-
-***<img src="assets/Pictures/10000001000001C80000016A3F63BBC1.png"
-style="width:7.25cm;height:5.756cm" />***
+<img src="assets/Pictures/10000001000001C80000016A3F63BBC1.png"
+style="width:7.25cm;height:5.756cm" />
 
 Depuis l’interface de gestion sur un navigateur web avec l’url
 192.168.119.10:8006, on charge
