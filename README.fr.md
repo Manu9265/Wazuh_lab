@@ -5,13 +5,14 @@
 ### [0. Introduction](#0-Introduction)
 #### [0.1 Contexte](#01-Contexte)
 #### [0.2 Description du lab](#02-Description-du-lab)
-
 ### [1. Installation du lab](#1-Installation-du-lab)
 #### [1.1 Installation de Proxmox sous VMWare](#11-Installation-de-Proxmox-sous-VMWare)
 #### [1.2 Installation des VMs du lab](#inst-vm-lab)
 ##### [1.2.1 Installation de la VM « Wazuh-lab »](#installation-vm-wazuh-lab)
-### [2. simulation d’une attaque par force brute SSH]()
-### [3. Honeynet]
+##### [1.2.2 Installation de Wazuh manager](#122-wazuh-manager-installation)
+##### [1.2.3 Déploiement d'un nouvel agent wazuh](#123-agent-deployment)
+### [2. simulation d’une attaque par force brute SSH](#sim-ssh-bruteforce)
+### [3. Honeynet](#honeynet)
 
 
 
@@ -191,18 +192,14 @@ du disque iso d’Ubuntu desktop
 
 Configuration minimale recommandée pour installer Wazuh :
 
-**
-
-**
-
-**
+<br><br><br>
 
 ***<img src="assets/Pictures/10000001000001110000004629AD41A9.png"
 style="width:7.223cm;height:1.852cm" /><img src="assets/Pictures/100000010000015A0000005A83EEBCBA.png"
 style="width:7.689cm;height:2cm" /><img src="assets/Pictures/1000000100000188000000548E995465.png"
 style="width:8.927cm;height:1.914cm" />***
 
-**
+
 
 **↑** Configuration matérielle minimale exigée par la vm « wazuh-lab »
 
@@ -250,6 +247,8 @@ Je change cela dans le fichier de configuration du réseau de la machine
     L’adresse du serveur de noms est locale à vmware:  192.168.119.2
     Contenu du fichier /etc/netplan
 
+```bash
+
     network:
       version: 2
       renderer: NetworkManager
@@ -263,10 +262,13 @@ Je change cela dans le fichier de configuration du réseau de la machine
           nameservers:
             addresses: [192.168.119.2, 1.1.1.1]
 
+```
+
+
 Il est nécessaire d’appliquer cette configuration avec **sudo netplan
 apply**
 
-**ip a **affiche la configuration réseau de notre vm ubuntu :****
+**ip a**affiche la configuration réseau de notre vm ubuntu :
 
 <img src="assets/Pictures/10000001000003540000013467FB98A6.png"
 style="width:17cm;height:6.144cm" />
@@ -276,7 +278,8 @@ jour mon système avec **sudo apt update && sudo apt upgrade**
 
 Une fois cela fait, on passe à l’installation de Wazuh.
 
-******1.2.2*** Installation de Wazuh ***sur la vm******
+<a id="122-wazuh-manager-installation"></a>
+### 1.2.2 Installation de Wazuh sur la vm
 
 La commande affiché sur le site de Wazuh pour une installation
 tout-en-un est celle-ci :
@@ -330,6 +333,7 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
 
     L’installation des autres machines virtuelles du lab n’est pas documentée ici. Cependant la procédure est la même: 1 importation du fichier disque iso, 2 installation du système à partir du fichier disque iso. 3. Configuration des paramètres réseau. Se référer à la première partie pour un exemple.
 
+<a id="123-agent-deployment"></a>
 ### 1.2.3 Déploiment d’un nouvel agent sur les machines cibles
 
     La procédure de de déploiement d’un nouvel agent est très bien décrite sur le site de Wzuh dont voici des captures d’écran :
@@ -395,7 +399,7 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
     A l’issue de cette partie 1, nous avons un lab prêt à être utilisé pour plusieurs scénarios listés sur le site de Wazuh. 
 
 
-
+<a id="sim-ssh-bruteforce"></a>
 ### 2. Simulation d’une attaque par force brute SSH
 
 
