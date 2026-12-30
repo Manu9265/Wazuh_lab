@@ -2,7 +2,7 @@
 
 ## Sommaire :
 
-### [0. Introduction](#0.-Introduction)
+### [0. Introduction](#0-Introduction)
 #### [0.1 Contexte](#Contexte)
 
 ### 1. Installation du lab
