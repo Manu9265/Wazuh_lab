@@ -133,9 +133,9 @@ iface vmbr1 inet static
 <img src="assets/Pictures/10000001000002B60000038CD8C731E4.png"
 style="width:10.742cm;height:14.84cm" />
 
-1\. Modifier /etc/network/interfaces →paramètres réseau
-2\. Modifier /etc/hosts →pour la résolution correcte des noms de domaine
-3\. Lancer ifreload -a →pour appliquer la config réseau
+1\. Modifier /etc/network/interfaces →paramètres réseau                        <br>
+2\. Modifier /etc/hosts →pour la résolution correcte des noms de domaine        <br>
+3\. Lancer ifreload -a →pour appliquer la config réseau                        <br>
 
 <img src="assets/Pictures/10000001000003F9000001B6035112D4.png"
 style="width:14.732cm;height:6.343cm" />
