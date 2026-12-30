@@ -328,7 +328,7 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
 
     L’installation des autres machines virtuelles du lab n’est pas documentée ici. Cependant la procédure est la même: 1 importation du fichier disque iso, 2 installation du système à partir du fichier disque iso. 3. Configuration des paramètres réseau. Se référer à la première partie pour un exemple.
 
-***`1.2.``3`` Déploiment d’un nouvel agent sur les machines cibles`***
+### 1.2.3 Déploiment d’un nouvel agent sur les machines cibles
 
     La procédure de de déploiement d’un nouvel agent est très bien décrite sur le site de Wzuh dont voici des captures d’écran :
 
@@ -377,97 +377,6 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
     1.2.4 Installation de la VM win-srv-cible
 
     Lors de l’étape de l’installation du pilote, aucun pilote de périphérique n’est présent, voici en images les étapes pour résoudre ce problème et continuer normalement l’installation de Windows Serveur :
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -597,49 +506,49 @@ style="width:13.476cm;height:9.581cm" />
 
 ```json
 {
-"size": 0,
-"query": {
+  "size": 0,
+  "query": {
     "bool": {
-        "filter": [
-            {
-                "term": {
-                    "event.action": "authentication-failure"
-                }
-            },
-            {
-                "range": {
-                    "@timestamp": {
-                        "gte": "{{period_end}}||-5m",
-                        "lte": "{{period_end}}",
-                        "format": "epoch_millis"
-                    }
-                }
+      "filter": [
+        {
+          "term": {
+            "event.action": "authentication-failure"
+          }
+        },
+        {
+          "range": {
+            "@timestamp": {
+              "gte": "{{period_end}}||-5m",
+              "lte": "{{period_end}}",
+              "format": "epoch_millis"
             }
-        ]
-    }
-},
-"aggregations": {
-    "by_source": {
-        "composite": {
-            "sources": [
-                {
-                    "agent": {
-                        "terms": {
-                            "field": "wazuh.agent.name"
-                        }
-                    }
-                },
-                {
-                    "source_ip": {
-                        "terms": {
-                            "field": "source.ip"
-                        }
-                    }
-                }
-            ]
+          }
         }
+      ]
     }
-}
+  },
+  "aggregations": {
+    "by_source": {
+      "composite": {
+        "sources": [
+          {
+            "agent": {
+              "terms": {
+                "field": "wazuh.agent.name"
+              }
+            }
+          },
+          {
+            "source_ip": {
+              "terms": {
+                "field": "source.ip"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
 }
 ```
 
