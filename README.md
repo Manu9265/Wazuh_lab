@@ -2,9 +2,10 @@
 
 ## Sommaire :
 
-### 0. [Introduction](#introduction)
+### 0. [Introduction](##0._ntroduction)
+#### 0.1 []
 
-### 1. Installation *du lab**
+### 1. Installation du lab
 
 #### 1.1 Installation de Proxmox sous VMWare
 
@@ -22,32 +23,11 @@
   - [Options](#options)
 - [Conclusion](#conclusion)
 
-## Introduction
 
-## Installation
 
-## Utilisation
+ ## 0. Introduction
 
-### Options
-
-## Conclusion
-**
-
-**
-
-**
-
-**
-
-**
-
-**
-
-**
-
-******0.*** Introduction***
-
-******0.****1** **Contexte******
+### 0.1 Contexte
 
 Toutes les infrastructures informatiques sont vulnérables et cela est
 d’autant plus vrai aujourd’hui à l’ère de la cybersécurité par AI.
