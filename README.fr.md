@@ -553,9 +553,9 @@ style="width:13.476cm;height:9.581cm" />
 
 4.  Dans la section « Triggers », on clique sur Add Trigger et on
     remplit les champs avec les valeurs suivantes :
-5.  <img src="assets/Pictures/1000000100000280000000C5545FCDF4.png"
-    style="width:16.249cm;height:5.001cm" />On remplace le contenu de
-    **Trigger condition** avec la condition suivante :
+<img src="assets/Pictures/1000000100000280000000C5545FCDF4.png" style="width:16.249cm;height:5.001cm" />
+    
+5.  On remplace le contenu de **Trigger condition** avec la condition suivante :
 
 
 ```json
@@ -572,22 +572,25 @@ style="width:13.476cm;height:9.581cm" />
     }
 ```
 
-    Le seuil de détection est params.failures >= 8. Celui-ci compte les findings, pas les tentatives. Chque mot de passe SSH erroné génère un finding, et chaque connexion SSH avec un utilisateur inconnu en ajoute d’avantage, donc les 10 tentatives de l’attaque génèrent environ 20 findings. 
+    Le seuil de détection est `params.failures >= 8.` Celui-ci compte les findings, pas les tentatives. 
+    <br>
+    Chaque mot de passe SSH erroné génère un finding, et chaque connexion SSH avec un utilisateur inconnu en ajoute d’avantage, donc les 10 tentatives de l’attaque génèrent environ 20 findings. 
 
 6.  Cliquer sur **Create**
 
 ***Simulation de l’attaque***
 
-On lance ces commandes depuis la machine attaquante. Chacune essaie 10
-mots de passe pour un utilisateur qui n’existe pas.
+On lance ces commandes depuis la machine attaquante. <br> 
+Chacune essaie 10 mots de passe pour un utilisateur qui n’existe pas.
 
-1\. On lance l’attaque contre ubuntu-srv-cible :
-
+1\.On lance l’attaque contre ubuntu-srv-cible :
+<br>
+```bash
 \$ hydra -l poc-attacker -P \~/poc-passwords.txt -t 4
 ssh://\<UBUNTU_IP\>
+```
 
     Dans threat hunting, dans l’onglet findings, dix nouvelles entrées sont apparues dans le tableau :
-
 
     Les captures d’écran ci-dessus montrent bien que les alertes ciblant le serveur Windows sont remontées. 
     En revanche, les logs ne mentionnent pas de tentatives d’accès ciblant le serveur Ubuntu. Je suis en train d’en chercher la cause.
