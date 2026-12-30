@@ -313,156 +313,140 @@ de test. On utilise dans ce cas la commande suivante :
 on vérifie que les trois services de wazuh sont lancés avec la commande
 :
 
-    sudo systemctl status wazuh-indexer wazuh-manager wazuh-dashboard –no-pager
+sudo systemctl status wazuh-indexer wazuh-manager wazuh-dashboard –no-pager
 
-    Le résultat devrait afficher l’état active running pour les trois services.
+Le résultat devrait afficher l’état active running pour les trois services.
 
-    J’utilise fstrim qui supprime les blocs inutilisés sur tous les systèmes de fichier montés avant de prendre un snapshot de ma VM que je nomme wazuh_ok . 
-
-
-    Pour ce faire, je lance depuis l’invite de commandes du pve la commande suivante :
-    qm snapshot 100 wazuh_ok ‘wazuh installe, sans agents’
+J’utilise fstrim qui supprime les blocs inutilisés sur tous les systèmes de fichier montés avant de prendre un snapshot de ma VM que je nomme wazuh_ok . 
 
 
+Pour ce faire, je lance depuis l’invite de commandes du pve la commande suivante :
+qm snapshot 100 wazuh_ok ‘wazuh installe, sans agents’
 
 
-    Le commandes qui peuvent nous être utiles sont les suivantes : 
-    qm listsnapshot <vmid>
-    qm rollback <vmid> wazuh_ok       # revient à cet état
-    qm delsnapshot <vmid> wazuh_ok    # supprime le snapshot
 
-    L’installation des autres machines virtuelles du lab n’est pas documentée ici. Cependant la procédure est la même: 1 importation du fichier disque iso, 2 installation du système à partir du fichier disque iso. 3. Configuration des paramètres réseau. Se référer à la première partie pour un exemple.
+
+Le commandes qui peuvent nous être utiles sont les suivantes : 
+qm listsnapshot <vmid>
+qm rollback <vmid> wazuh_ok       # revient à cet état
+qm delsnapshot <vmid> wazuh_ok    # supprime le snapshot
+
+L’installation des autres machines virtuelles du lab n’est pas documentée ici. Cependant la procédure est la même: 1 importation du fichier disque iso, 2 installation du système à partir du fichier disque iso. 3. Configuration des paramètres réseau. Se référer à la première partie pour un exemple.
 
 <a id="123-agent-deployment"></a>
 ### 1.2.3 Déploiment d’un nouvel agent sur les machines cibles
 
-    La procédure de de déploiement d’un nouvel agent est très bien décrite sur le site de Wzuh dont voici des captures d’écran :
+La procédure de de déploiement d’un nouvel agent est très bien décrite sur le site de Wzuh dont voici une capture d’écran :
+
+<img src="https://documentation.wazuh.com/current/_images/deploy-new-agent-from-ui-options1.png" />
+
+Cette commande est à copier+coller+executer dans la console de la machine pour laquelle on souhaite surveiller l’activité. Je me suis connecté aux consoles des machines cibles au moyen de SSH pour facilement y coller la commande.
 
 
-    Cette commande est à copier+coller+executer dans la console de la machine pour laquelle on souhaite surveiller l’activité. Je me suis connecté aux consoles des machines cibles au moyen de SSH pour facilement y coller la commande.
+Un agent est un service lancé sur l’appareil que l’on veut surveiller et qui envoi au serveur Wazuh des informations sur des configurations modifiées, ou des tentatives de connexion.
 
 
+Je me connecte sur la machine ubuntu-srv-cible en ssh depuis le manager wazuh.
+Je colle ensuite la commande complète d’installation de l’agent wazuh pour systeme deb amd 64.
 
+Depuis mon ubuntu-srv-cible, je vérifie la présence de l’agent avec la commande suivante : 
+systemctl status wazuh-agent.service
 
+Je remarque que l’agent est désactivé, donc je lance les trois commandes suivantes dans l’ordre :
+sudo systemctl daemon reload
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
 
+et je vérifie une nouvelle fois : 
+sudo systemctl status wazuh-agent
 
-
-
-
-
-
-
-
-    Un agent est un service lancé sur l’appareil que l’on veut surveiller et qui envoi au serveur Wazuh des informations sur des configurations modifiées, ou des tentatives de connexion.
-
-
-    Je me connecte sur la machine ubuntu-srv-cible en ssh depuis le manager wazuh.
-    Je colle ensuite la commande complète d’installation de l’agent wazuh pour systeme deb amd 64.
-
-    Depuis mon ubuntu-srv-cible, je vérifie la présence de l’agent avec la commande suivante : 
-    systemctl status wazuh-agent.service
-
-    Je remarque que l’agent est désactivé, donc je lance les trois commandes suivantes dans l’ordre :
-    sudo systemctl daemon reload
-    sudo systemctl enable wazuh-agent
-    sudo systemctl start wazuh-agent
-
-    et je vérifie une nouvelle fois : 
-    sudo systemctl status wazuh-agent
-
-    Le statut devrait maintenant être enabled, enabled, active
+Le statut devrait maintenant être enabled, enabled, active
 
 
 
 
 
 
-    1.2.4 Installation de la VM win-srv-cible
+1.2.4 Installation de la VM win-srv-cible
 
-    Lors de l’étape de l’installation du pilote, aucun pilote de périphérique n’est présent, voici en images les étapes pour résoudre ce problème et continuer normalement l’installation de Windows Serveur :
-
-
-
-    L’étape de configuration du réseau n’est pas montrée.
-
-    Une fois ma VM win-srv-cible prête, je m’y connecte en ssh depuis la VM wazuh-lab afin d’y installer l’agent wazuh en collant la commande correspondante.
+Lors de l’étape de l’installation du pilote, aucun pilote de périphérique n’est présent, voici en images les étapes pour résoudre ce problème et continuer normalement l’installation de Windows Serveur :
 
 
-    Pour activer l’agent : 
-    <img width="444" height="103" alt="image" src="" />
+
+L’étape de configuration du réseau n’est pas montrée.
+
+Une fois ma VM win-srv-cible prête, je m’y connecte en ssh depuis la VM wazuh-lab afin d’y installer l’agent wazuh en collant la commande correspondante.
 
 
-    Dans le manager Wazuh, les 2 agents sont affichés.
+Pour activer l’agent : 
+<img width="444" height="103" alt="image" src="" />
 
-    La machine attaquante est une kali linux qui n’a pas forcément besoin de se situer sur le réseau interne vmbr1. Je l’ai donc placé sur le réseau vmbr0, et ai ajouté une route vers le réseau 10.10.10.0/24 via 192.168.119.10 .
 
-    A l’issue de cette partie 1, nous avons un lab prêt à être utilisé pour plusieurs scénarios listés sur le site de Wazuh. 
+Dans le manager Wazuh, les 2 agents sont affichés.
+
+La machine attaquante est une kali linux qui n’a pas forcément besoin de se situer sur le réseau interne vmbr1. Je l’ai donc placé sur le réseau vmbr0, et ai ajouté une route vers le réseau 10.10.10.0/24 via 192.168.119.10 .
+
+A l’issue de cette partie 1, nous avons un lab prêt à être utilisé pour plusieurs scénarios listés sur le site de Wazuh. 
 
 
 <a id="sim-ssh-bruteforce"></a>
 ### 2. Simulation d’une attaque par force brute SSH
 
-
-    Oublier de désactiver l’authentification par mot de passe SSH ouvre la porte à des attaquants sur un système d’informations et leur permet de lancer une attaque via SSH par « force brute ». Dans ce type d’attaque, l’acteur de menace essaie en peu de temps de nombreuses combinaisons pour tenter de se connecter à la machine cible.
-    Aujourd’hui, il suffit de lire les fichiers de journal d’un serveur pour se rendre compte des nombreuses tentatives d’accès via SSH, la plupart du temps par des bots malveillants.
-
-
-    ### 2.1 Mise en place du lab
+Oublier de désactiver l’authentification par mot de passe SSH ouvre la porte à des attaquants sur un système d’informations et leur permet de lancer une attaque via SSH par « force brute ». Dans ce type d’attaque, l’acteur de menace essaie en peu de temps de nombreuses combinaisons pour tenter de se connecter à la machine cible.
+Aujourd’hui, il suffit de lire les fichiers de journal d’un serveur pour se rendre compte des nombreuses tentatives d’accès via SSH, la plupart du temps par des bots malveillants.
 
 
-    Le lien que nous allons suivre pour tester ce scénario est le suivant :
+### 2.1 Mise en place du lab
 
-    https://documentation.wazuh.com/current/proof-of-concept-guide/detect-brute-force-attack.html
-
-
-    Sur la machine de l’attaquant, une verification est nécessaire pour savoir si les protocols rdp et ssh sont supportés.
-
-
-    #### 2.1.1 Configuration de la machine attaquante
-
-    Si RDP est absent de la liste, on le configure avec freeRDP.
-
-    On créé une liste de 10 mots de passe incorrects dans le fichier poc-passwords.txt que l’on place dans le home de l’utilisateur.
+Le lien que nous allons suivre pour tester ce scénario est le suivant :
+https://documentation.wazuh.com/current/proof-of-concept-guide/detect-brute-force-attack.html
+    
+Sur la machine de l’attaquant, une verification est nécessaire pour savoir si les protocols rdp et ssh sont supportés.
 
 
+#### 2.1.1 Configuration de la machine attaquante
 
-    #### 2.1.2 Configuration du serveur Ubuntu
+Si RDP est absent de la liste, on le configure avec freeRDP.
+On créé une liste de 10 mots de passe incorrects dans le fichier poc-passwords.txt que l’on place dans le home de l’utilisateur.
 
-    Sur les serveurs srv-ubuntu-cible, on lance la commande suivante qui permet de vérifier l’activation ou non de l’authentification par mot de passe ssh : 
-    sudo sshd -T | grep -i passwordauthentication
-    L’option -T affiche toute la configuration actuelle du service sshd.
-    Grep avec l’option -i recherche sans sensibilité à la casse la ligne qui contient la chaine passwordauthentication 
+#### 2.1.2 Configuration du serveur Ubuntu
 
-    Si la sortie de cette commande est passwordauthentication no , alors, pour que notre experimentation fonctionne, on l’active avec les commandes suivantes : 
-    echo "PasswordAuthentication yes" | sudo tee /etc/ssh/sshd_config.d/01-poc-password-auth.conf
-    sudo systemctl reload ssh
+Sur les serveurs srv-ubuntu-cible, on lance la commande suivante qui permet de vérifier l’activation ou non de l’authentification par mot de passe ssh : 
+sudo sshd -T | grep -i passwordauthentication
+L’option -T affiche toute la configuration actuelle du service sshd.
+Grep avec l’option -i recherche sans sensibilité à la casse la ligne qui contient la chaine passwordauthentication 
 
-    Si comme dans mon cas, vous rencontrez une erreur de premissions sur le repertoire /run/sshd ,
-    les commandes suivantes peuvent vous aider :
+Si la sortie de cette commande est passwordauthentication no , alors, pour que notre experimentation fonctionne, on l’active avec les commandes suivantes : 
+```bash
+echo "PasswordAuthentication yes" | sudo tee /etc/ssh/sshd_config.d/01-poc-password-auth.conf
+sudo systemctl reload ssh
+```
 
-    sudo install -d -m 0755 -o root -g root /run/sshd 
-    sudo sshd -t 
-    sudo sshd -T | grep -i passwordauthentication
+Si comme dans mon cas, vous rencontrez une erreur de premissions sur le repertoire /run/sshd ,
+les commandes suivantes peuvent vous aider :
 
-    Ce paramètre était déjà activé puisque je m’étais connecté en ssh à mon serveur ubuntu lorsque j’y avait chargé l’agent wazuh.
+sudo install -d -m 0755 -o root -g root /run/sshd 
+sudo sshd -t 
+sudo sshd -T | grep -i passwordauthentication
+
+Ce paramètre était déjà activé puisque je m’étais connecté en ssh à mon serveur ubuntu lorsque j’y avait chargé l’agent wazuh.
 
 
+#### 2.1.3 Configuration du serveur Windows 2022
+
+Sur Windows, la configuration est la suivante:
+```PS
+notepad "$env:ProgramData\ssh\sshd_config"  
+```
+qui ouvre le fichier de configuration sshd avec le notepad, puis
+Mettre la ligne coresspondante à la valeur yes: 
 
 
-
-    #### 2.1.3 Configuration du serveur Windows 2022
-
-    Sur Windows, la configuration est la suivante:
-
-    notepad "$env:ProgramData\ssh\sshd_config"  
-    qui ouvre le fichier de configuration sshd avec le notepad, puis
-    Mettre la ligne coresspondante à la valeur yes: 
-
-    PasswordAuthentication yes
+PasswordAuthentication yes
 
 
 
-    Sur le serveur windows maintenant : 
+Sur le serveur windows maintenant : 
 
 
 
@@ -471,19 +455,19 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
 
 
 
-    Avec les droits administrateur, on lance les commandelet suivantes : 
-    Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0
-    Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-    La première commande place le fichier registre  fDenyTSConnections à la valeur 0, ce qui correspond à l’activation de RDP « Remote Desktop Protocol »
-    La seconde commande active dans le pare-feu windows, les règles du groupes «Remote Desktop »
+Avec les droits administrateur, on lance les commandelet suivantes : 
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+La première commande place le fichier registre  fDenyTSConnections à la valeur 0, ce qui correspond à l’activation de RDP « Remote Desktop Protocol »
+La seconde commande active dans le pare-feu windows, les règles du groupes «Remote Desktop »
 
 
-    La valeur de la sous-catégorie est « Succes and Failure », ce qui nous permet d’auditer les tentatives de connexion réussies et celles qui ont échouées. L’agent wazuh lit le canal des évènements de Sécurité par défaut.
-    Si celle-ci est à « Success » seulement, alors on met la bonne valeur grâce à cette commande :
-    auditpol /set /subcategory:"Logon" /failure:enable
-    Auditpol est un outil en lignes de commandes integré à Windows qui permet de consulter et gérer la stratégie d’audit de sécurité. Cette stratégie détermine quels évènements Windows enregistre dans le journal de Sécurité.
+La valeur de la sous-catégorie est « Succes and Failure », ce qui nous permet d’auditer les tentatives de connexion réussies et celles qui ont échouées. L’agent wazuh lit le canal des évènements de Sécurité par défaut.
+Si celle-ci est à « Success » seulement, alors on met la bonne valeur grâce à cette commande :
+auditpol /set /subcategory:"Logon" /failure:enable
+Auditpol est un outil en lignes de commandes integré à Windows qui permet de consulter et gérer la stratégie d’audit de sécurité. Cette stratégie détermine quels évènements Windows enregistre dans le journal de Sécurité.
 
-    2.1.4 Configuration de la machine wazuh-lab
+#### 2.1.4 Configuration de la machine wazuh-lab
 
 L’observeur de Wazuh se lance toutes les minutes.
 
