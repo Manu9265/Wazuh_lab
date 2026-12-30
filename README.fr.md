@@ -600,7 +600,7 @@ style="width:13.476cm;height:9.581cm" />
 "size": 0,
 "query": {
     "bool": {
-        "filter": \[
+        "filter": [
             {
                 "term": {
                     "event.action": "authentication-failure"
@@ -609,19 +609,19 @@ style="width:13.476cm;height:9.581cm" />
             {
                 "range": {
                     "@timestamp": {
-                        "gte": "{{period_end}}\|\|-5m",
+                        "gte": "{{period_end}}||-5m",
                         "lte": "{{period_end}}",
                         "format": "epoch_millis"
                     }
                 }
             }
-        \]
+        ]
     }
 },
 "aggregations": {
     "by_source": {
         "composite": {
-            "sources": \[
+            "sources": [
                 {
                     "agent": {
                         "terms": {
@@ -636,7 +636,7 @@ style="width:13.476cm;height:9.581cm" />
                         }
                     }
                 }
-            \]
+            ]
         }
     }
 }
@@ -649,7 +649,8 @@ style="width:13.476cm;height:9.581cm" />
     style="width:16.249cm;height:5.001cm" />On remplace le contenu de
     **Trigger condition** avec la condition suivante :
 
-<!-- -->
+
+```json
 
     {
       "buckets_path": {
@@ -661,6 +662,7 @@ style="width:13.476cm;height:9.581cm" />
         "lang": "painless"
       }
     }
+```
 
     Le seuil de détection est params.failures >= 8. Celui-ci compte les findings, pas les tentatives. Chque mot de passe SSH erroné génère un finding, et chaque connexion SSH avec un utilisateur inconnu en ajoute d’avantage, donc les 10 tentatives de l’attaque génèrent environ 20 findings. 
 
