@@ -592,5 +592,6 @@ ssh://\<UBUNTU_IP\>
 
     Dans threat hunting, dans l’onglet findings, dix nouvelles entrées sont apparues dans le tableau :
 
+<img src="assets/Pictures/threat-hunting_findings_ssh.png"/>
     Les captures d’écran ci-dessus montrent bien que les alertes ciblant le serveur Windows sont remontées. 
     En revanche, les logs ne mentionnent pas de tentatives d’accès ciblant le serveur Ubuntu. Je suis en train d’en chercher la cause.
