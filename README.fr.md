@@ -386,7 +386,7 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
 
 
     Pour activer l’agent : 
-
+    <img width="444" height="103" alt="image" src="" />
 
 
     Dans le manager Wazuh, les 2 agents sont affichés.
@@ -397,11 +397,7 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
 
 
 
-
-
-
-
-    2. Simulation d’une attaque par force brute SSH
+### 2. Simulation d’une attaque par force brute SSH
 
 
     Oublier de désactiver l’authentification par mot de passe SSH ouvre la porte à des attaquants sur un système d’informations et leur permet de lancer une attaque via SSH par « force brute ». Dans ce type d’attaque, l’acteur de menace essaie en peu de temps de nombreuses combinaisons pour tenter de se connecter à la machine cible.
