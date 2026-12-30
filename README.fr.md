@@ -303,7 +303,10 @@ ajoutait le dépôt Wazuh aux sources. Pour ces versions on le désactive
 pour éviter des mises à jour accidentelles qui pourraient casser un lab
 de test. On utilise dans ce cas la commande suivante :
 
+```bash
     sudo sed -i "s/^deb /#deb /" /etc/apt/sources.list.d/wazuh.list && sudo apt update
+```
+
 
 on vérifie que les trois services de wazuh sont lancés avec la commande
 :
@@ -331,9 +334,6 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
 ### 1.2.3 Déploiment d’un nouvel agent sur les machines cibles
 
     La procédure de de déploiement d’un nouvel agent est très bien décrite sur le site de Wzuh dont voici des captures d’écran :
-
-
-
 
 
     Cette commande est à copier+coller+executer dans la console de la machine pour laquelle on souhaite surveiller l’activité. Je me suis connecté aux consoles des machines cibles au moyen de SSH pour facilement y coller la commande.
