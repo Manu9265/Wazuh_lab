@@ -407,7 +407,7 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
     Aujourd’hui, il suffit de lire les fichiers de journal d’un serveur pour se rendre compte des nombreuses tentatives d’accès via SSH, la plupart du temps par des bots malveillants.
 
 
-    2.1 Mise en place du lab
+    ### 2.1 Mise en place du lab
 
 
     Le lien que nous allons suivre pour tester ce scénario est le suivant :
@@ -418,7 +418,7 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
     Sur la machine de l’attaquant, une verification est nécessaire pour savoir si les protocols rdp et ssh sont supportés.
 
 
-    2.1.1 Configuration de la machine attaquante
+    #### 2.1.1 Configuration de la machine attaquante
 
     Si RDP est absent de la liste, on le configure avec freeRDP.
 
@@ -426,7 +426,7 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
 
 
 
-    2.1.2 Configuration du serveur Ubuntu
+    #### 2.1.2 Configuration du serveur Ubuntu
 
     Sur les serveurs srv-ubuntu-cible, on lance la commande suivante qui permet de vérifier l’activation ou non de l’authentification par mot de passe ssh : 
     sudo sshd -T | grep -i passwordauthentication
@@ -450,7 +450,7 @@ on vérifie que les trois services de wazuh sont lancés avec la commande
 
 
 
-    2.1.3 Configuration du serveur Windows 2022
+    #### 2.1.3 Configuration du serveur Windows 2022
 
     Sur Windows, la configuration est la suivante:
 
@@ -572,7 +572,7 @@ style="width:13.476cm;height:9.581cm" />
     }
 ```
 
-    Le seuil de détection est `params.failures >= 8.` Celui-ci compte les findings, pas les tentatives. 
+    Le seuil de détection est ``params.failures >= 8.`` Celui-ci compte les findings, pas les tentatives. 
     <br>
     Chaque mot de passe SSH erroné génère un finding, et chaque connexion SSH avec un utilisateur inconnu en ajoute d’avantage, donc les 10 tentatives de l’attaque génèrent environ 20 findings. 
 
@@ -589,6 +589,7 @@ Chacune essaie 10 mots de passe pour un utilisateur qui n’existe pas.
 \$ hydra -l poc-attacker -P \~/poc-passwords.txt -t 4
 ssh://\<UBUNTU_IP\>
 ```
+<img src="assets/Pictures/10000001000004E7000000966F72CF21.png" />
 
     Dans threat hunting, dans l’onglet findings, dix nouvelles entrées sont apparues dans le tableau :
 
