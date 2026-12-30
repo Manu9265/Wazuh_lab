@@ -3,25 +3,19 @@
 ## Sommaire :
 
 ### [0. Introduction](#0-Introduction)
-#### [0.1 Contexte](#Contexte)
+#### [0.1 Contexte](#01-Contexte)
+#### [0.2 Description du lab](#02-Description-du-lab)
 
-### 1. Installation du lab
-
+### [1. Installation du lab]()
 #### 1.1 Installation de Proxmox sous VMWare
-
 #### 1.2 Installation des VMs du lab
-
 ### 2. simulation d’une attaque par force brute SSH
-
 ### 3. Honeynet
-
 ### 5. Annexe
 
 
-- [Installation](#installation)
-- [Utilisation](#utilisation)
-  - [Options](#options)
-- [Conclusion](#conclusion)
+
+
 
 
 
@@ -67,7 +61,7 @@ intrusion sur des machines, mais de comprendre pour quelles raisons
 celle-ci a pu réussir, et de mettre en place des moyens efficaces de
 s’en prévenir et d’y répondre.
 
-***1.1 Description du lab***
+## 0.2 Description du lab
 
 **
 
@@ -79,7 +73,7 @@ Une fois que la partie construction du lab est réalisée, de nombreux
 scénarios d’attaques seront explorés à commencer par une attaque par
 force brute SSH.
 
-******1.*** Installation ***du lab******
+## 1. Installation du lab
 
 **
 
