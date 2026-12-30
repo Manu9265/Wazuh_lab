@@ -9,7 +9,7 @@
 ### [1. Installation du lab]()
 #### 1.1 Installation de Proxmox sous VMWare
 #### 1.2 Installation des VMs du lab
-##### [1.2.1 Installation de la VM « Wazuh-lab »](#121-installation-de-la-vm-wazuh-lab)
+##### [1.2.1 Installation de la VM « Wazuh-lab »](#installation-vm-wazuh-lab)
 ### 2. simulation d’une attaque par force brute SSH
 ### 3. Honeynet
 ### 5. Annexe
@@ -173,6 +173,7 @@ réseau **vmbr1**
 J’ai mentionné une « vm-attaquant » parmis les Vms, bien que celle-ci
 puisse fonctionner depuis l’exterieur de **vmbr1**.
 
+<a id="installation-vm-wazuh-lab"></a>
 ### 1.2.1 Installation de la VM « Wazuh-lab »
 
 <img src="assets/Pictures/10000001000001C80000016A3F63BBC1.png"
