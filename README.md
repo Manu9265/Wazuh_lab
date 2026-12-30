@@ -1,4 +1,4 @@
-**Laboratoire d’expérimentation de la solution SIEM ‘Wazuh’**
+# Laboratoire d’expérimentation de la solution SIEM ‘Wazuh’
 
 ## Sommaire :
 
@@ -16,7 +16,7 @@
 
 ### 5. Annexe
 
-- [Introduction](#introduction)
+
 - [Installation](#installation)
 - [Utilisation](#utilisation)
   - [Options](#options)
