@@ -1,21 +1,38 @@
-**Labo**ratoire** d’expérimentation de la solution SIEM ‘Wazuh’**
+**Laboratoire d’expérimentation de la solution SIEM ‘Wazuh’**
 
-*Sommaire :*
+## Sommaire :
 
-**0.* Introduction*
+## 0. Introduction
 
-*1. Installation *du lab**
+## 1. Installation *du lab**
 
-*1.1 *Installation de Proxmox sous VMWare**
+### 1.1 Installation de Proxmox sous VMWare
 
-*1.2 Installation des VMs du lab*
+### 1.2 Installation des VMs du lab
 
-*2. *simulation d’une attaque par force brute SSH**
+## 2. simulation d’une attaque par force brute SSH
 
-*3. Honeynet*
+## 3. Honeynet
 
-*5. Annexe*
+## 5. Annexe
 
+## Sommaire
+
+- [Introduction](#introduction)
+- [Installation](#installation)
+- [Utilisation](#utilisation)
+  - [Options](#options)
+- [Conclusion](#conclusion)
+
+## Introduction
+
+## Installation
+
+## Utilisation
+
+### Options
+
+## Conclusion
 **
 
 **
