@@ -595,95 +595,53 @@ style="width:13.476cm;height:9.581cm" />
     que de l’écrire, parce que l’éditeur ferme les accolades
     automatiquement.
 
+```json
 {
-
 "size": 0,
-
 "query": {
-
-"bool": {
-
-"filter": \[
-
-{
-
-"term": {
-
-"event.action": "authentication-failure"
-
-}
-
+    "bool": {
+        "filter": \[
+            {
+                "term": {
+                    "event.action": "authentication-failure"
+                }
+            },
+            {
+                "range": {
+                    "@timestamp": {
+                        "gte": "{{period_end}}\|\|-5m",
+                        "lte": "{{period_end}}",
+                        "format": "epoch_millis"
+                    }
+                }
+            }
+        \]
+    }
 },
-
-{
-
-"range": {
-
-"@timestamp": {
-
-"gte": "{{period_end}}\|\|-5m",
-
-"lte": "{{period_end}}",
-
-"format": "epoch_millis"
-
-}
-
-}
-
-}
-
-\]
-
-}
-
-},
-
 "aggregations": {
-
-"by_source": {
-
-"composite": {
-
-"sources": \[
-
-{
-
-"agent": {
-
-"terms": {
-
-"field": "wazuh.agent.name"
-
+    "by_source": {
+        "composite": {
+            "sources": \[
+                {
+                    "agent": {
+                        "terms": {
+                            "field": "wazuh.agent.name"
+                        }
+                    }
+                },
+                {
+                    "source_ip": {
+                        "terms": {
+                            "field": "source.ip"
+                        }
+                    }
+                }
+            \]
+        }
+    }
 }
-
 }
-
-},
-
-{
-
-"source_ip": {
-
-"terms": {
-
-"field": "source.ip"
-
-}
-
-}
-
-}
-
-\]
-
-}
-
-}
-
-}
-
-}
+```
 
 4.  Dans la section « Triggers », on clique sur Add Trigger et on
     remplit les champs avec les valeurs suivantes :
