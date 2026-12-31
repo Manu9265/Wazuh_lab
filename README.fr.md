@@ -213,16 +213,13 @@ style="width:17cm;height:8.132cm" />
 J’ai pour ma part choisi une version desktop 26.04 LTS de Ubuntu afin de
 tester sa compatibilité effective dans mon lab.
 
-<img src="assets/Pictures/100000010000077F000003A5559A321A.png"
-style="width:5.031cm;height:3.085cm" />
+<img src="assets/Pictures/100000010000077F000003A5559A321A.png"/>
 
-<img src="assets/Pictures/1000000100000592000002C60546FF39.png"
-style="width:8.751cm;height:4.357cm" />
+<img src="assets/Pictures/1000000100000592000002C60546FF39.png"/>
 
 Une fois l’installation terminée, Je vérifie la configuration réseau :
 
-<img src="assets/Pictures/10000001000003450000017CC830902F.png"
-style="width:13.42cm;height:1.476cm" />
+<img src="assets/Pictures/10000001000003450000017CC830902F.png"/>
 
 Et je constate que ma machine a reçu une adresse APIPA.
 
@@ -255,8 +252,7 @@ apply**
 
 **ip a**affiche la configuration réseau de notre vm ubuntu :
 
-<img src="assets/Pictures/10000001000003540000013467FB98A6.png"
-style="width:17cm;height:6.144cm" />
+<img src="assets/Pictures/10000001000003540000013467FB98A6.png"/>
 
 Je lance un ping pour vérifier et si celui-ci fonctionne, alors je met à
 jour mon système avec **sudo apt update && sudo apt upgrade**
