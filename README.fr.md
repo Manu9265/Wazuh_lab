@@ -342,7 +342,7 @@ systemctl status wazuh-agent.service
 Je remarque que l’agent est désactivé, donc je lance les trois commandes suivantes dans l’ordre :
 
 ```bash
-sudo systemctl daemon reload
+sudo systemctl daemon-reload
 sudo systemctl enable wazuh-agent
 sudo systemctl start wazuh-agent
 ```
