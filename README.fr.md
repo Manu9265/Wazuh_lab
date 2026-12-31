@@ -144,8 +144,7 @@ style="width:14.732cm;height:6.343cm" />
 Il faut veiller à editer le fichier local de résolution de noms
 /etc/hosts en mettant à jour avec la bonne @IP :
 
-<img src="assets/Pictures/10000001000002FA00000133148550A5.png"
-style="width:14.131cm;height:1.566cm" />
+<img src="assets/Pictures/10000001000002FA00000133148550A5.png"/>
 
 Dans la suite du lab je désactiverai les règles iptables dans
 /etc/network/interfaces afin que les Vms du réseau vmbr1 soient isolées
