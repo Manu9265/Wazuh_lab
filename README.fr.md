@@ -321,7 +321,7 @@ Cependant la procédure est la même: <br>
 
 La procédure de de déploiement d’un nouvel agent est très bien décrite sur le site de Wzuh dont voici une capture d’écran :
 
-<img src="https://documentation.wazuh.com/current/_images/deploy-new-agent-from-ui-options1.png" />
+<img src="assets/Pictures/deploy-new-agent-from-ui-options1.png" />
 
 Cette commande est à copier+coller+executer dans la console de la machine pour laquelle on souhaite surveiller l’activité. 
 Je me suis connecté aux consoles des machines cibles au moyen de SSH pour facilement y coller la commande.
