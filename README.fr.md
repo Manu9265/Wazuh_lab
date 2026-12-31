@@ -1,4 +1,4 @@
-<img width="1211" height="190" alt="image" src="https://github.com/user-attachments/assets/54e00eaa-4594-4dc3-b9a9-b62187aa044b" /># Laboratoire d’expérimentation de la solution SIEM ‘Wazuh’
+# Laboratoire d’expérimentation de la solution SIEM ‘Wazuh’
 
 ## Sommaire :
 
@@ -338,12 +338,17 @@ Un agent est un service lancé sur l’appareil que l’on veut surveiller et qu
 Je me connecte sur la machine ubuntu-srv-cible en ssh depuis le manager wazuh.
 Je colle ensuite la commande complète d’installation de l’agent wazuh pour systeme deb amd 64.
 
+<img width="1211" height="190" alt="image" src="https://github.com/user-attachments/assets/54e00eaa-4594-4dc3-b9a9-b62187aa044b" />
+
 Depuis mon ubuntu-srv-cible, je vérifie la présence de l’agent avec la commande suivante : 
+```bash
 systemctl status wazuh-agent.service
+```
+<img src="assets/Pictures/100000010000041A000001F79BC6C79D.png" />
 
 Je remarque que l’agent est désactivé, donc je lance les trois commandes suivantes dans l’ordre :
 
-```
+```bash
 sudo systemctl daemon reload
 sudo systemctl enable wazuh-agent
 sudo systemctl start wazuh-agent
@@ -360,23 +365,29 @@ Le statut devrait maintenant être enabled, enabled, active
 
 Lors de l’étape de l’installation du pilote, aucun pilote de périphérique n’est présent, voici en images les étapes pour résoudre ce problème et continuer normalement l’installation de Windows Serveur :
 
-
+<img src="assets\Pictures\10000000000002B500000205EAECAECE.png" /><br>
+<img src="assets\Pictures\100000000000029E000001F8A4FA444E.png" /><br>
+<img src="assets\Pictures\100000000000029A000001FB7EEB83D2.png" /><br>
+<img src="assets\Pictures\100000000000029C000001EFC9290990.png" /><br>
 
 L’étape de configuration du réseau n’est pas montrée.
 
 Une fois ma VM win-srv-cible prête, je m’y connecte en ssh depuis la VM wazuh-lab afin d’y installer l’agent wazuh en collant la commande correspondante.
 
+<img src="assets\Pictures\10000001000003EB0000012027358332.png" />
 
+    
 Pour activer l’agent : 
-<img width="444" height="103" alt="image" src="" />
+<img width="444" height="103" alt="image" src="assets/Pictures/agent_activation_on_win-srv_vm.png" />
 
 
 Dans le manager Wazuh, les 2 agents sont affichés.
+<img src="assets\Pictures\10000001000003CC000000C1510AB897.png" />
 
 La machine attaquante est une kali linux qui n’a pas forcément besoin de se situer sur le réseau interne vmbr1. Je l’ai donc placé sur le réseau vmbr0, et ai ajouté une route vers le réseau 10.10.10.0/24 via 192.168.119.10 .
 
 A l’issue de cette partie 1, nous avons un lab prêt à être utilisé pour plusieurs scénarios listés sur le site de Wazuh. 
-
+<img src="assets/Pictures/10000001000005140000007844B2EAFA.png" />
 
 <a id="sim-ssh-bruteforce"></a>
 ### 2. Simulation d’une attaque par force brute SSH
@@ -388,8 +399,9 @@ Aujourd’hui, il suffit de lire les fichiers de journal d’un serveur pour se 
 ### 2.1 Mise en place du lab
 
 Le lien que nous allons suivre pour tester ce scénario est le suivant :
+```
 https://documentation.wazuh.com/current/proof-of-concept-guide/detect-brute-force-attack.html
-    
+``` 
 Sur la machine de l’attaquant, une verification est nécessaire pour savoir si les protocols rdp et ssh sont supportés.
 
 
@@ -436,12 +448,9 @@ notepad "$env:ProgramData\ssh\sshd_config"
 ```
 qui ouvre le fichier de configuration sshd avec le notepad, puis
 Mettre la ligne coresspondante à la valeur yes: <br>
-PasswordAuthentication yes
+``PasswordAuthentication yes``
 
-<img src="assets\Pictures\10000001000001F4000000570A1D3FBA.png" />
-
-Sur le serveur windows maintenant : 
-
+<img src="assets\Pictures\10000001000001F4000000570A1D3FBA.png" /><br>
 <img src="assets\Pictures\100000010000039D00000073B47080D4.png" />
 
 Avec les droits administrateur, on lance les commandelet suivantes : <br>
@@ -570,8 +579,9 @@ ssh://\<UBUNTU_IP\>
 ```
 <img src="assets/Pictures/10000001000004E7000000966F72CF21.png" />
 
-    Dans threat hunting, dans l’onglet findings, dix nouvelles entrées sont apparues dans le tableau :
+Dans threat hunting, dans l’onglet findings, dix nouvelles entrées sont apparues dans le tableau :
 
 <img src="assets/Pictures/threat-hunting_findings_ssh.png"/>
-    Les captures d’écran ci-dessus montrent bien que les alertes ciblant le serveur Windows sont remontées. 
-    En revanche, les logs ne mentionnent pas de tentatives d’accès ciblant le serveur Ubuntu. Je suis en train d’en chercher la cause.
+
+Les captures d’écran ci-dessus montrent bien que les alertes ciblant le serveur Windows sont remontées. 
+En revanche, les logs ne mentionnent pas de tentatives d’accès ciblant le serveur Ubuntu. Je suis en train d’en chercher la cause.
