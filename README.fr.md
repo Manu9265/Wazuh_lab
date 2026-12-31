@@ -213,7 +213,7 @@ style="width:17cm;height:8.132cm" />
 J’ai pour ma part choisi une version desktop 26.04 LTS de Ubuntu afin de
 tester sa compatibilité effective dans mon lab.
 
-<img src="assets/Pictures/100000010000077F000003A5559A321A.png"/>
+<img src="assets/Pictures/100000010000077F000003A5559A321A-copy.png"/>
 
 <img src="assets/Pictures/1000000100000592000002C60546FF39.png"/>
 
