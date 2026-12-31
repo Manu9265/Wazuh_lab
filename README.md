@@ -2,7 +2,7 @@
 
 **English** | [Français](README.fr.md)
 
-> **License:** [GNU GPL v2.0 or later](LICENSE) — Copyright © 2026 Manu9265
+> **License:** [GNU GPL v2.0 or later](LICENSE) — Copyright © 2026 Manu9265;
 > This document was written in large part thanks to the official [Wazuh documentation](https://documentation.wazuh.com/current/proof-of-concept-guide/detect-brute-force-attack.html) (Copyright © 2015 Wazuh, Inc., GPLv2+), adapted to a Proxmox/VMware lab.
 
 ## Table of contents
