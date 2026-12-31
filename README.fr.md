@@ -33,14 +33,15 @@ effectuer en cas d’accès non autorisé sur tout ou partie du SI.
 Ce sont précisément les besoins auxquels répondent les SIEM et les XDR.
 
 SIEM : Security Information and Event Management
-=\> C’est un outil qui affiche les derniers évènements réalisés sur un
-système, ainsi que son état de sécurité.
+=\> C’est un outil qui regroupe et analyse les alertes
+provenant de plusieurs systèmes afin de détecter les menaces.
 A travers son dashboard, Wazuh nous permet de voir les évènements de
-sécurité, les dernières menaces, leur gravité.
+sécurité, les dernières menaces, et leur gravité.
 
 XDR : eXtended Detection and Response
-=\> On applique des actions à effectuer pour remédier à une
-vulnérabilité trouvée, ou fermer certains ports lors d’une attaque.
+=\> En plus de regrouper des données d'analyse de la sécurité de plusieurs systèmes, 
+cet outil unifie et corrèle ces données pour réaliser des historiques d'attaques.
+Celui-ci permet aussi d'automatiser les réponses à apporter aux menaces.
 
 Ce document explique le fonctionnement Wazuh qui est à la fois un SIEM
 et un XDR, à travers plusieures simulations en environnement de test.
@@ -58,8 +59,8 @@ s’en prévenir et d’y répondre.
 ## 0.2 Description du lab
 
 Dans un premier temps, ce document montre une grande partie de
-l’installation des machines virtuelles, *mais ne couvre toutefois pas
-l’installation des serveurs ubuntu et windows.
+l’installation des machines virtuelles, mais ne couvre toutefois pas
+celle des serveurs ubuntu et windows.
 
 Une fois que la partie construction du lab est réalisée, de nombreux
 scénarios d’attaques seront explorés à commencer par une attaque par
@@ -76,7 +77,7 @@ pour plusieures raisons :
 d’utiliser des machines physiques distinctes.
 \- Ensuite cela permet de n’utiliser qu’une seule carte réseau en NAT
 avec un seul switch virtuel («Vmnet8» propre à VMWare), au lieu de deux
-cartes réseau en NAT et « réseau interne »
+cartes réseau en NAT et « réseau interne ».
 Avec VirtualBox, le NAT étant invisible pour le PC dans ce deuxième
 logiciel.
 \- Enfin pour des raisons de performances : Sous Windows avec
@@ -133,9 +134,9 @@ iface vmbr1 inet static
 <img src="assets/Pictures/10000001000002B60000038CD8C731E4.png"
 style="width:10.742cm;height:14.84cm" />
 
-1\. Modifier /etc/network/interfaces →paramètres réseau                        <br>
+1\. Modifier /etc/network/interfaces →paramètres réseau                         <br>
 2\. Modifier /etc/hosts →pour la résolution correcte des noms de domaine        <br>
-3\. Lancer ifreload -a →pour appliquer la config réseau                        <br>
+3\. Lancer ifreload -a →pour appliquer la configuration réseau                  <br>
 
 <img src="assets/Pictures/10000001000003F9000001B6035112D4.png"
 style="width:14.732cm;height:6.343cm" />
@@ -180,16 +181,10 @@ puisse fonctionner depuis l’exterieur de **vmbr1**.
 style="width:7.25cm;height:5.756cm" />
 
 Depuis l’interface de gestion sur un navigateur web avec l’url
-192.168.119.10:8006, on charge
+192.168.119.10:8006, on charge le disque iso de la vm Ubuntu que l’on va utiliser.
 
-le disque iso de la vm Ubuntu que l’on va utiliser.
-
-**
-
-Importation dans le stockage local(pve)
-
-du disque iso d’Ubuntu desktop
-
+Importation dans le stockage local(pve) du disque iso d’Ubuntu desktop:
+<img src="assets/Pictures/10000001000001C80000016A3F63BBC1.png" />
 Configuration minimale recommandée pour installer Wazuh :
 
 <br><br><br>
