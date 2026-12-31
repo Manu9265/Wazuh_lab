@@ -1,4 +1,4 @@
-# Laboratoire d’expérimentation de la solution SIEM ‘Wazuh’
+<img width="1211" height="190" alt="image" src="https://github.com/user-attachments/assets/54e00eaa-4594-4dc3-b9a9-b62187aa044b" /># Laboratoire d’expérimentation de la solution SIEM ‘Wazuh’
 
 ## Sommaire :
 
@@ -177,17 +177,14 @@ puisse fonctionner depuis l’exterieur de **vmbr1**.
 <a id="installation-vm-wazuh-lab"></a>
 ### 1.2.1 Installation de la VM « Wazuh-lab »
 
-<img src="assets/Pictures/10000001000001C80000016A3F63BBC1.png"
-style="width:7.25cm;height:5.756cm" />
-
 Depuis l’interface de gestion sur un navigateur web avec l’url
 192.168.119.10:8006, on charge le disque iso de la vm Ubuntu que l’on va utiliser.
 
-Importation dans le stockage local(pve) du disque iso d’Ubuntu desktop:
+Importation dans le stockage local(pve) du disque iso d’Ubuntu desktop <br>
 <img src="assets/Pictures/10000001000001C80000016A3F63BBC1.png" />
 Configuration minimale recommandée pour installer Wazuh :
 
-<br><br><br>
+<br><br>
 
 ***<img src="assets/Pictures/10000001000001110000004629AD41A9.png"
 style="width:7.223cm;height:1.852cm" /><img src="assets/Pictures/100000010000015A0000005A83EEBCBA.png"
@@ -195,12 +192,8 @@ style="width:7.689cm;height:2cm" /><img src="assets/Pictures/1000000100000188000
 style="width:8.927cm;height:1.914cm" />***
 
 
-
-**↑** Configuration matérielle minimale exigée par la vm « wazuh-lab »
-
 A la fin de l’importation, un message indique que tout s’est bien
 déroulé.
-
 Le disque iso est sur le stockage **local**, et nous utilisons ce disque
 pour la création de la vm sur le stockage **local-lvm**. Ce dernier
 espace de stockage sera utilisé par toutes les Vms de mon lab.
@@ -227,9 +220,7 @@ style="width:5.031cm;height:3.085cm" />
 <img src="assets/Pictures/1000000100000592000002C60546FF39.png"
 style="width:8.751cm;height:4.357cm" />
 
-Une fois l’installation terminée,
-
-Je vérifie la configuration réseau :
+Une fois l’installation terminée, Je vérifie la configuration réseau :
 
 <img src="assets/Pictures/10000001000003450000017CC830902F.png"
 style="width:13.42cm;height:1.476cm" />
@@ -239,8 +230,8 @@ Et je constate que ma machine a reçu une adresse APIPA.
 Je change cela dans le fichier de configuration du réseau de la machine
 **/etc/netplan**
 
-    L’adresse du serveur de noms est locale à vmware:  192.168.119.2
-    Contenu du fichier /etc/netplan
+L’adresse du serveur de noms est locale à vmware:  192.168.119.2
+Contenu du fichier /etc/netplan
 
 ```bash
 
@@ -279,7 +270,9 @@ Une fois cela fait, on passe à l’installation de Wazuh.
 La commande affiché sur le site de Wazuh pour une installation
 tout-en-un est celle-ci :
 
+```bash
     curl -sO https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-install-5.0.0.sh && sudo bash ./wazuh-install-5.0.0.sh -a -id
+```
 
 <img src="assets/Pictures/10000001000004C00000017F4B1817AC.png"
 style="width:17cm;height:5.353cm" />
@@ -304,29 +297,31 @@ de test. On utilise dans ce cas la commande suivante :
     sudo sed -i "s/^deb /#deb /" /etc/apt/sources.list.d/wazuh.list && sudo apt update
 ```
 
-
 on vérifie que les trois services de wazuh sont lancés avec la commande
 :
-
+```bash
 sudo systemctl status wazuh-indexer wazuh-manager wazuh-dashboard –no-pager
-
+```
 Le résultat devrait afficher l’état active running pour les trois services.
 
 J’utilise fstrim qui supprime les blocs inutilisés sur tous les systèmes de fichier montés avant de prendre un snapshot de ma VM que je nomme wazuh_ok . 
-
-
 Pour ce faire, je lance depuis l’invite de commandes du pve la commande suivante :
+```bash
 qm snapshot 100 wazuh_ok ‘wazuh installe, sans agents’
+```
 
-
-
-
-Le commandes qui peuvent nous être utiles sont les suivantes : 
+Le commandes suivantes servent à la gestion des snapshots et peuvent nous être utiles à tout moment :
+```
 qm listsnapshot <vmid>
 qm rollback <vmid> wazuh_ok       # revient à cet état
 qm delsnapshot <vmid> wazuh_ok    # supprime le snapshot
+```
 
-L’installation des autres machines virtuelles du lab n’est pas documentée ici. Cependant la procédure est la même: 1 importation du fichier disque iso, 2 installation du système à partir du fichier disque iso. 3. Configuration des paramètres réseau. Se référer à la première partie pour un exemple.
+L’installation des autres machines virtuelles du lab n’est pas documentée ici. 
+Cependant la procédure est la même: <br> 
+1 importation du fichier disque iso, <br>
+2 installation du système à partir du fichier disque iso.  <br> 
+3. Configuration des paramètres réseau. Se référer à la première partie pour un exemple.
 
 <a id="123-agent-deployment"></a>
 ### 1.2.3 Déploiment d’un nouvel agent sur les machines cibles
@@ -335,11 +330,10 @@ La procédure de de déploiement d’un nouvel agent est très bien décrite sur
 
 <img src="https://documentation.wazuh.com/current/_images/deploy-new-agent-from-ui-options1.png" />
 
-Cette commande est à copier+coller+executer dans la console de la machine pour laquelle on souhaite surveiller l’activité. Je me suis connecté aux consoles des machines cibles au moyen de SSH pour facilement y coller la commande.
-
+Cette commande est à copier+coller+executer dans la console de la machine pour laquelle on souhaite surveiller l’activité. 
+Je me suis connecté aux consoles des machines cibles au moyen de SSH pour facilement y coller la commande.
 
 Un agent est un service lancé sur l’appareil que l’on veut surveiller et qui envoi au serveur Wazuh des informations sur des configurations modifiées, ou des tentatives de connexion.
-
 
 Je me connecte sur la machine ubuntu-srv-cible en ssh depuis le manager wazuh.
 Je colle ensuite la commande complète d’installation de l’agent wazuh pour systeme deb amd 64.
@@ -348,18 +342,18 @@ Depuis mon ubuntu-srv-cible, je vérifie la présence de l’agent avec la comma
 systemctl status wazuh-agent.service
 
 Je remarque que l’agent est désactivé, donc je lance les trois commandes suivantes dans l’ordre :
+
+```
 sudo systemctl daemon reload
 sudo systemctl enable wazuh-agent
 sudo systemctl start wazuh-agent
+```
 
 et je vérifie une nouvelle fois : 
+```bash
 sudo systemctl status wazuh-agent
-
+```
 Le statut devrait maintenant être enabled, enabled, active
-
-
-
-
 
 
 1.2.4 Installation de la VM win-srv-cible
