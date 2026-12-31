@@ -2,9 +2,9 @@
 
 ## Sommaire :
 
-### [0. Introduction](#0-Introduction)
-#### [0.1 Contexte](#01-Contexte)
-#### [0.2 Description du lab](#02-Description-du-lab)
+- [0. Introduction](#0-Introduction)
+    - [0.1 Contexte](#01-Contexte)
+    - [0.2 Description du lab](#02-Description-du-lab)
 ### [1. Installation du lab](#1-Installation-du-lab)
 #### [1.1 Installation de Proxmox sous VMWare](#11-Installation-de-Proxmox-sous-VMWare)
 #### [1.2 Installation des VMs du lab](#inst-vm-lab)
@@ -153,9 +153,7 @@ d’internet.
 post-up et post-down sont les directives lancées après le démarrage
 et l’extinction d’une interface.
 
-```bash
-post-up iptables -A -t nat -s 192.168.119.0/24 -o vmbr0
-```
+
 <a id="inst-vm-lab"></a>
 ### 1.2 Installation des Vms du lab
 
@@ -295,14 +293,14 @@ de test. On utilise dans ce cas la commande suivante :
 on vérifie que les trois services de wazuh sont lancés avec la commande
 :
 ```bash
-sudo systemctl status wazuh-indexer wazuh-manager wazuh-dashboard –no-pager
+sudo systemctl status wazuh-indexer wazuh-manager wazuh-dashboard --no-pager
 ```
 Le résultat devrait afficher l’état active running pour les trois services.
 
 J’utilise fstrim qui supprime les blocs inutilisés sur tous les systèmes de fichier montés avant de prendre un snapshot de ma VM que je nomme wazuh_ok . 
 Pour ce faire, je lance depuis l’invite de commandes du pve la commande suivante :
 ```bash
-qm snapshot 100 wazuh_ok ‘wazuh installe, sans agents’
+qm snapshot 100 wazuh_ok 'wazuh installe, sans agents'
 ```
 
 Le commandes suivantes servent à la gestion des snapshots et peuvent nous être utiles à tout moment :
@@ -360,16 +358,16 @@ Le statut devrait maintenant être enabled, enabled, active
 
 Lors de l’étape de l’installation du pilote, aucun pilote de périphérique n’est présent, voici en images les étapes pour résoudre ce problème et continuer normalement l’installation de Windows Serveur :
 
-<img src="assets\Pictures\10000000000002B500000205EAECAECE.png" /><br>
-<img src="assets\Pictures\100000000000029E000001F8A4FA444E.png" /><br>
-<img src="assets\Pictures\100000000000029A000001FB7EEB83D2.png" /><br>
-<img src="assets\Pictures\100000000000029C000001EFC9290990.png" /><br>
+<img src="assets/Pictures/10000000000002B500000205EAECAECE.png" /><br>
+<img src="assets/Pictures/100000000000029E000001F8A4FA444E.png" /><br>
+<img src="assets/Pictures/100000000000029A000001FB7EEB83D2.png" /><br>
+<img src="assets/Pictures/100000000000029C000001EFC9290990.png" /><br>
 
 L’étape de configuration du réseau n’est pas montrée.
 
 Une fois ma VM win-srv-cible prête, je m’y connecte en ssh depuis la VM wazuh-lab afin d’y installer l’agent wazuh en collant la commande correspondante.
 
-<img src="assets\Pictures\10000001000003EB0000012027358332.png" />
+<img src="assets/Pictures/10000001000003EB0000012027358332.png" />
 
     
 Pour activer l’agent : 
@@ -377,7 +375,7 @@ Pour activer l’agent :
 
 
 Dans le manager Wazuh, les 2 agents sont affichés.
-<img src="assets\Pictures\10000001000003CC000000C1510AB897.png" />
+<img src="assets/Pictures/10000001000003CC000000C1510AB897.png" />
 
 La machine attaquante est une kali linux qui n’a pas forcément besoin de se situer sur le réseau interne vmbr1. Je l’ai donc placé sur le réseau vmbr0, et ai ajouté une route vers le réseau 10.10.10.0/24 via 192.168.119.10 .
 
@@ -402,12 +400,12 @@ Sur la machine de l’attaquant, une verification est nécessaire pour savoir si
 
 #### 2.1.1 Configuration de la machine attaquante
 
-<img src="assets\Pictures\10000001000002A9000000A28C860E98.png" />
+<img src="assets/Pictures/10000001000002A9000000A28C860E98.png" />
 
 Si RDP est absent de la liste, on le configure avec freeRDP.
 On créé une liste de 10 mots de passe incorrects dans le fichier poc-passwords.txt que l’on place dans le home de l’utilisateur.
 
-<img src="assets\Pictures\10000001000002FD000001402F5C5C54.png" />
+<img src="assets/Pictures/10000001000002FD000001402F5C5C54.png" />
 
 #### 2.1.2 Configuration du serveur Ubuntu
 
@@ -430,7 +428,7 @@ sudo sshd -t
 sudo sshd -T | grep -i passwordauthentication
 ```
 
-<img src="assets\Pictures\100000010000028A000000266CB39499.png" />
+<img src="assets/Pictures/100000010000028A000000266CB39499.png" />
 
 Ce paramètre était déjà activé puisque je m’étais connecté en ssh à mon serveur ubuntu lorsque j’y avait chargé l’agent wazuh.
 
@@ -445,8 +443,8 @@ qui ouvre le fichier de configuration sshd avec le notepad, puis
 Mettre la ligne coresspondante à la valeur yes: <br>
 ``PasswordAuthentication yes``
 
-<img src="assets\Pictures\10000001000001F4000000570A1D3FBA.png" /><br>
-<img src="assets\Pictures\100000010000039D00000073B47080D4.png" />
+<img src="assets/Pictures/10000001000001F4000000570A1D3FBA.png" /><br>
+<img src="assets/Pictures/100000010000039D00000073B47080D4.png" />
 
 Avec les droits administrateur, on lance les commandelet suivantes : <br>
 ```PS
@@ -456,7 +454,7 @@ Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 La première commande place le fichier registre  fDenyTSConnections à la valeur 0, ce qui correspond à l’activation de RDP « Remote Desktop Protocol »
 La seconde commande active dans le pare-feu windows, les règles du groupes «Remote Desktop »
 
-<img src="assets\Pictures\10000000000002230000005270531AEC.png" />
+<img src="assets/Pictures/10000000000002230000005270531AEC.png" />
 
 La valeur de la sous-catégorie est « Succes and Failure », ce qui nous permet d’auditer les tentatives de connexion réussies et celles qui ont échouées. L’agent wazuh lit le canal des évènements de Sécurité par défaut.
 Si celle-ci est à « Success » seulement, alors on met la bonne valeur grâce à cette commande :
@@ -569,8 +567,7 @@ Chacune essaie 10 mots de passe pour un utilisateur qui n’existe pas.
 1\.On lance l’attaque contre ubuntu-srv-cible :
 <br>
 ```bash
-\$ hydra -l poc-attacker -P \~/poc-passwords.txt -t 4
-ssh://\<UBUNTU_IP\>
+hydra -l poc-attacker -P \~/poc-passwords.txt -t 4 ssh://\<UBUNTU_IP\>
 ```
 <img src="assets/Pictures/10000001000004E7000000966F72CF21.png" />
 
