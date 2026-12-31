@@ -160,13 +160,13 @@ et l’extinction d’une interface.
 Sous Proxmox, 4 machines virtuelles sont à créer. Toutes sont dans le
 réseau **vmbr1**
 
-|                  |                         |                 |         |
-|------------------|-------------------------|-----------------|---------|
-| **Machine**      | **Version OS**          | **RAM**         | **CPU** |
-| Win-srv-cible    | Windows serveur 2019    | 4Go **minimum** | 1       |
-| Wazuh-lab        | Ubuntu desktop 26.4     | 8Go **minimum** | **4**   |
-| vm-attaquant     | Kali linux              | 4Go             | 1       |
-| ubuntu-srv-cible | Ubuntu live server 24.4 | 4Go             | 1       |
+|                  |                          |                 |         |
+|------------------|--------------------------|-----------------|---------|
+| **Machine**      | **Version OS**           | **RAM**         | **CPU** |
+| Win-srv-cible    | Windows serveur 2019     | 4Go **minimum** | 1       |
+| Wazuh-lab        | Ubuntu desktop 26.04     | 8Go **minimum** | **4**   |
+| vm-attaquant     | Kali linux               | 4Go             | 1       |
+| ubuntu-srv-cible | Ubuntu live server 24.04 | 4Go             | 1       |
 
 J’ai mentionné une « vm-attaquant » parmis les Vms, bien que celle-ci
 puisse fonctionner depuis l’exterieur de **vmbr1**.
