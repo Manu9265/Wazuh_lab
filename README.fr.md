@@ -163,7 +163,7 @@ réseau **vmbr1**
 |                  |                          |                 |         |
 |------------------|--------------------------|-----------------|---------|
 | **Machine**      | **Version OS**           | **RAM**         | **CPU** |
-| Win-srv-cible    | Windows serveur 2019     | 4Go **minimum** | 1       |
+| Win-srv-cible    | Windows serveur 2022     | 4Go **minimum** | 1       |
 | Wazuh-lab        | Ubuntu desktop 26.04     | 8Go **minimum** | **4**   |
 | vm-attaquant     | Kali linux               | 4Go             | 1       |
 | ubuntu-srv-cible | Ubuntu live server 24.04 | 4Go             | 1       |
